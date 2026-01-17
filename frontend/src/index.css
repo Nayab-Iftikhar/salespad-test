@@ -1,0 +1,111 @@
+/* Container */
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f0f2f5;
+  padding: 2rem;
+}
+
+.lead-form {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 400px;
+}
+
+.lead-form h2 {
+  text-align: center;
+  color: #1d4ed8;
+  margin-bottom: 1.5rem;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+/* Floating input */
+.floating-input {
+  position: relative;
+  width: 100%;
+}
+
+.floating-input input {
+  width: 100%;
+  padding: 1.25rem 0.75rem 0.5rem 0.75rem; /* space for label */
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+  outline: none;
+}
+
+.floating-input input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+}
+
+/* Label */
+.floating-input label {
+  position: absolute;
+  left: 0.75rem;
+  top: 1.25rem;
+  color: #9ca3af;
+  font-size: 1rem;
+  pointer-events: none;
+  transition: all 0.2s ease-out;
+  background: #fff;
+  padding: 0 0.25rem;
+}
+
+/* Move label up when input is focused or filled */
+.floating-input input:focus + label,
+.floating-input input:not(:placeholder-shown) + label {
+  top: -0.5rem;
+  font-size: 0.75rem;
+  color: #2563eb;
+}
+
+/* Error below input */
+.floating-input .error-msg {
+  position: relative;
+  top: 0.25rem;
+  font-size: 0.75rem;
+  color: #dc2626;
+  margin-left: 0.25rem;
+}
+
+/* Success message */
+.success-msg {
+  color: #16a34a;
+  font-size: 0.875rem;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+/* Button */
+button {
+  width: 100%;
+  padding: 0.75rem;
+  background-color: #2563eb;
+  color: #fff;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+button:hover {
+  background-color: #1d4ed8;
+}
+
+button:disabled {
+  background-color: #93c5fd;
+  cursor: not-allowed;
+}

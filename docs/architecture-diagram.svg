@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1200" height="700" viewBox="0 0 1200 700" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .box { fill:#f5f7fb; stroke:#2b6cb0; stroke-width:2; rx:8; }
+    .small { font: 14px/1.2 "Segoe UI", Roboto, Arial; fill:#0a2540; }
+    .title { font: 16px/1.2 "Segoe UI", Roboto, Arial; font-weight:700; fill:#073b6b; }
+    .arrow { stroke:#2b6cb0; stroke-width:2; fill:none; marker-end: url(#arrowhead); }
+  </style>
+
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#2b6cb0" />
+    </marker>
+  </defs>
+
+  <!-- Client -->
+  <rect x="40" y="40" width="200" height="70" class="box"/>
+  <text x="140" y="80" text-anchor="middle" class="title">Frontend / Client</text>
+
+  <!-- API -->
+  <rect x="320" y="30" width="300" height="120" class="box"/>
+  <text x="470" y="55" class="title" text-anchor="middle">Express API</text>
+  <text x="470" y="80" class="small" text-anchor="middle">routes/index.js</text>
+  <text x="470" y="100" class="small" text-anchor="middle">leadController, messageController, aiController</text>
+
+  <!-- DB -->
+  <rect x="660" y="30" width="220" height="120" class="box"/>
+  <text x="770" y="60" class="title" text-anchor="middle">MongoDB</text>
+  <text x="770" y="85" class="small" text-anchor="middle">Lead, Message, Event</text>
+
+  <!-- Queue/Worker -->
+  <rect x="320" y="200" width="560" height="140" class="box"/>
+  <text x="600" y="230" class="title" text-anchor="middle">Worker / Queue</text>
+  <text x="600" y="255" class="small" text-anchor="middle">queueService.js (in-memory FIFO)</text>
+  <text x="600" y="275" class="small" text-anchor="middle">startQueue → processQueue (interval ~500ms)</text>
+
+  <!-- Adapters / External -->
+  <rect x="320" y="380" width="520" height="120" class="box"/>
+  <text x="580" y="405" class="title" text-anchor="middle">External Systems / Adapters</text>
+  <text x="580" y="430" class="small" text-anchor="middle">Email provider (mock), AI (mock), webhooks</text>
+
+  <!-- Arrows -->
+  <path d="M240 75 L320 75" class="arrow" />
+  <path d="M620 90 L660 90" class="arrow" />
+  <path d="M480 150 L480 200" class="arrow" />
+  <path d="M480 340 L480 380" class="arrow" />
+  <path d="M840 260 L840 380" class="arrow" />
+
+  <!-- Labels on arrows -->
+  <text x="300" y="65" class="small">POST /lead, /send, /reply, /ai/reply</text>
+  <text x="720" y="80" class="small">persist Lead/Message/Event</text>
+  <text x="520" y="220" class="small">enqueue Event (status: queued)</text>
+  <text x="520" y="360" class="small">worker executes handler → updates Event</text>
+  <text x="900" y="320" class="small">send via adapter (email/AI)</text>
+
+  <!-- Inbound webhook arrow -->
+  <path d="M900 460 L480 460 L480 320" class="arrow" />
+  <text x="700" y="480" class="small">provider webhook → POST /reply</text>
+
+  <!-- Footer note -->
+  <text x="40" y="650" class="small">Note: For demos the queue runs in-process and Events are persisted to MongoDB to provide durable audit & job history. Replace with Redis/BullMQ for production.</text>
+</svg>
